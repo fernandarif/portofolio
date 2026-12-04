@@ -1,19 +1,24 @@
-// ---------- Preloader: tampil selama 4 detik ----------
+// ---------- Preloader ----------
 (function () {
   const preloader = document.getElementById("preloader");
   if (preloader) {
     document.body.style.overflow = "hidden";
 
-    // 3.4 detik: mulai animasi menutup "ular" pada FR (bergelombang lalu memudar)
-    setTimeout(() => {
+    const dismissPreloader = () => {
       preloader.classList.add("closing");
-    }, 3400);
+      setTimeout(() => {
+        preloader.classList.add("hide");
+        document.body.style.overflow = "";
+        document.body.classList.add("loaded");
+      }, 800);
+    };
 
-    // 4 detik: preloader benar-benar hilang, konten situs terlihat
-    setTimeout(() => {
-      preloader.classList.add("hide");
-      document.body.style.overflow = "";
-    }, 4000);
+    const timer = setTimeout(dismissPreloader, 2500);
+
+    preloader.addEventListener("click", () => {
+      clearTimeout(timer);
+      dismissPreloader();
+    });
   }
 })();
 
@@ -26,37 +31,36 @@ if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
 
-// ---------- Menu mobile (hamburger) ----------
+// ---------- Floating Pill Navbar Active State ----------
 document.addEventListener("DOMContentLoaded", () => {
-  const navToggle = document.getElementById("navToggle");
-  const navLinks = document.getElementById("navLinks");
+  const navItems = document.querySelectorAll(".floating-nav .nav-item");
 
-  if (navToggle && navLinks) {
-    navToggle.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = navLinks.classList.toggle("open");
-      navToggle.classList.toggle("open", isOpen);
-      navToggle.setAttribute("aria-expanded", String(isOpen));
+  navItems.forEach((item) => {
+    item.addEventListener("click", function () {
+      navItems.forEach((nav) => nav.classList.remove("active"));
+      this.classList.add("active");
     });
+  });
 
-    // Tutup menu otomatis saat salah satu link diklik
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        navToggle.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    // Tutup menu jika mengklik di luar area navbar
-    document.addEventListener("click", (e) => {
-      if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
-        navLinks.classList.remove("open");
-        navToggle.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
+  // Scroll spy for active nav item
+  const sections = document.querySelectorAll("section, header#top, footer#contact");
+  window.addEventListener("scroll", () => {
+    let current = "";
+    sections.forEach((section) => {
+      const sectionTop = section.offsetTop;
+      if (window.scrollY >= sectionTop - 150) {
+        current = section.getAttribute("id");
       }
     });
-  }
+
+    navItems.forEach((item) => {
+      item.classList.remove("active");
+      if (item.getAttribute("href") === `#${current}`) {
+        item.classList.add("active");
+      }
+    });
+  });
+});
 
   // ---------- Flip card foto profil ----------
   const flipCard = document.getElementById("flipCard");
@@ -90,7 +94,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-});
 
 // ---------- Reveal section saat discroll ----------
 const revealEls = document.querySelectorAll(".reveal");
