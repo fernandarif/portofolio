@@ -62,6 +62,78 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+  // ---------- Interactive Hanging ID Card Physics & Swinging ----------
+  const hangingWrapper = document.getElementById("hangingWrapper");
+  const swingCard = document.getElementById("swingCard");
+
+  if (hangingWrapper && swingCard) {
+    let isDragging = false;
+    let startX = 0;
+    let currentAngle = 0;
+    let targetAngle = 0;
+    let velocity = 0;
+    let damping = 0.90;
+    let stiffness = 0.12;
+    let lastMouseX = 0;
+    let dragOffset = 0;
+
+    const onPointerDown = (e) => {
+      isDragging = true;
+      startX = e.clientX || (e.touches && e.touches[0].clientX);
+      lastMouseX = startX;
+      swingCard.style.transition = "none";
+    };
+
+    const onPointerMove = (e) => {
+      if (!isDragging) return;
+      const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+      const deltaX = clientX - startX;
+      dragOffset = deltaX * 0.35;
+      
+      const moveVelocity = clientX - lastMouseX;
+      targetAngle = Math.max(-30, Math.min(30, dragOffset * 0.25 + moveVelocity * 0.4));
+      currentAngle = targetAngle;
+      
+      swingCard.style.transform = `rotate(${currentAngle}deg) translateX(${dragOffset}px)`;
+      lastMouseX = clientX;
+    };
+
+    const onPointerUp = () => {
+      if (!isDragging) return;
+      isDragging = false;
+      
+      let animAngle = currentAngle;
+      let animVelocity = velocity;
+      
+      const springLoop = () => {
+        if (Math.abs(animAngle) < 0.05 && Math.abs(animVelocity) < 0.05 && !isDragging) {
+          swingCard.style.transform = `rotate(0deg) translateX(0px)`;
+          return;
+        }
+        
+        let force = -stiffness * animAngle;
+        animVelocity = (animVelocity + force) * damping;
+        animAngle += animVelocity;
+        
+        swingCard.style.transform = `rotate(${animAngle}deg) translateX(${animAngle * 0.4}px)`;
+        
+        if (!isDragging) {
+          requestAnimationFrame(springLoop);
+        }
+      };
+      
+      requestAnimationFrame(springLoop);
+    };
+
+    swingCard.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("mousemove", onPointerMove);
+    window.addEventListener("mouseup", onPointerUp);
+
+    swingCard.addEventListener("touchstart", onPointerDown, { passive: true });
+    window.addEventListener("touchmove", onPointerMove, { passive: true });
+    window.addEventListener("touchend", onPointerUp);
+  }
+
   // ---------- Flip card foto profil ----------
   const flipCard = document.getElementById("flipCard");
 

@@ -26,20 +26,50 @@
   </div>
 
   <nav class="desktop-nav">
-    <div class="wrap desktop-nav-container">
-      <a href="#top" class="desktop-brand">Fernanda<span>.</span></a>
-      <div class="desktop-nav-links">
-        <a href="#about" class="desktop-nav-item">Tentang</a>
-        <a href="#skills" class="desktop-nav-item">Keahlian</a>
-        <a href="#projects" class="desktop-nav-item">Proyek</a>
-        <a href="#contact" class="desktop-nav-item">Kontak</a>
-      </div>
+    <div class="desktop-dock-container">
+      <a href="#top" class="desktop-dock-item" title="Beranda">
+        <div class="dock-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </div>
+        <span class="dock-tooltip">Beranda</span>
+      </a>
+      <a href="#about" class="desktop-dock-item" title="Tentang">
+        <div class="dock-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </div>
+        <span class="dock-tooltip">Tentang</span>
+      </a>
+      <a href="#skills" class="desktop-dock-item" title="Keahlian">
+        <div class="dock-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        </div>
+        <span class="dock-tooltip">Keahlian</span>
+      </a>
+      <a href="#projects" class="desktop-dock-item" title="Proyek">
+        <div class="dock-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+        </div>
+        <span class="dock-tooltip">Proyek</span>
+      </a>
+      <a href="#contact" class="desktop-dock-item" title="Kontak">
+        <div class="dock-icon-wrap dock-profile">
+          <img src="Fer.jpeg" alt="Profile" />
+        </div>
+        <span class="dock-tooltip">Kontak</span>
+      </a>
     </div>
   </nav>
 
   <nav class="floating-nav">
     <div class="nav-container">
-      <a href="#about" class="nav-item active">
+      <a href="#top" class="nav-item active">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span class="nav-label">Beranda</span>
+      </a>
+      <a href="#about" class="nav-item">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
           <circle cx="12" cy="7" r="4"></circle>
@@ -84,25 +114,43 @@
           <a class="btn btn-ghost" href="#contact">Hubungi Saya</a>
         </div>
       </div>
-      <div class="terminal">
-        <div class="terminal-bar">
-          <div class="dot r"></div>
-          <div class="dot y"></div>
-          <div class="dot g"></div>
-          <span>Photo Profile</span>
+      <div class="idcard-hanging-wrapper" id="hangingWrapper">
+        <!-- Tali Lanyard Menggantung -->
+        <div class="lanyard-strap">
+          <div class="lanyard-stripe-inner"></div>
         </div>
-        <div class="terminal-photo">
-          <div class="flip-card" id="flipCard" role="button" tabindex="0" aria-label="Tekan untuk melihat pesan">
-            <div class="flip-card-inner">
-              <div class="flip-card-front">
-                <img src="Fer.jpeg" alt="Foto Fernanda Rifky Syahrial" class="profile-photo" />
-              </div>
-              <div class="flip-card-back">
-                <p class="mono">
-                   (QS. Az-Zumar Ayat 53)<br />
-                  "Katakanlah: 'Hai hamba-hamba-Ku yang melampaui batas terhadap diri mereka sendiri, janganlah kamu berputus asa dari rahmat Allah.
-                  Sesungguhnya Allah mengampuni dosa-dosa semuanya. Sesungguhnya Dialah Yang Maha Pengampun lagi Maha Penyayang.'".
-                </p>
+        <div class="lanyard-clip"></div>
+
+        <div class="terminal idcard-hanging-card" id="swingCard">
+          <div class="terminal-bar">
+            <div class="dot r"></div>
+            <div class="dot y"></div>
+            <div class="dot g"></div>
+            <span>ID Card // Interactive Badge</span>
+          </div>
+          <div class="terminal-photo">
+            <div class="flip-card idcard-badge" id="flipCard" role="button" tabindex="0" aria-label="Tekan untuk membalik ID Card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="idcard-header">
+                    <span class="mono idcard-company">INFORMATIKA ENG</span>
+                    <span class="mono idcard-id">ID: 2026-FR</span>
+                  </div>
+                  <div class="idcard-img-wrap">
+                    <img src="Fer.jpeg" alt="Foto Fernanda Rifky Syahrial" class="profile-photo" />
+                  </div>
+                  <div class="idcard-footer">
+                    <div class="idcard-name">Fernanda Rifky S.</div>
+                    <div class="idcard-title mono">Informatika Engineering</div>
+                    <div class="idcard-barcode">||| | |||| || | |||</div>
+                  </div>
+                </div>
+                <div class="flip-card-back">
+                  <p class="mono">
+                    (QS. Az-Zumar Ayat 53)<br />
+                    "Katakanlah: 'Hai hamba-hamba-Ku yang melampaui batas terhadap diri mereka sendiri, janganlah kamu berputus asa dari rahmat Allah. Sesungguhnya Allah mengampuni dosa-dosa semuanya.'"
+                  </p>
+                </div>
               </div>
             </div>
           </div>
