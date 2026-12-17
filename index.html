@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fernanda (Editorial Portfolio)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <aside class="scroll-progress-container" aria-label="Scroll Progress">
+    <div class="scroll-progress-bar"></div>
+  </aside>
+  <header class="site-header">
+    <a href="#" class="nav-brand" aria-label="Home">
+      <img src="./images/logo.png" alt="Logo" class="nav-brand-logo">
+    </a>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="#work" class="nav-link">Work <span class="nav-dot"></span></a></li>
+        <li><a href="#about" class="nav-link">About <span class="nav-dot"></span></a></li>
+        <li><a href="#experience" class="nav-link">Experience <span class="nav-dot"></span></a></li>
+        <li><a href="#stack" class="nav-link">Stack <span class="nav-dot"></span></a></li>
+        <li><a href="#contact" class="nav-link">Contact <span class="nav-dot"></span></a></li>
+      </ul>
+      <button class="nav-toggle-btn" aria-label="Toggle Menu">
+        <span>MENU</span>
+        <span class="nav-toggle-dot"></span>
+      </button>
+    </nav>
+  </header>
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+    <div class="mobile-nav-header">
+      <a href="#" class="nav-brand" aria-label="Home">
+        <img src="./images/logo.png" alt="Logo" class="nav-brand-logo">
+      </a>
+      <button class="mobile-nav-close" aria-label="Close Menu">CLOSE ×</button>
+    </div>
+    <ul class="mobile-nav-menu">
+      <li><a href="#work" class="mobile-nav-link">[01] Work</a></li>
+      <li><a href="#about" class="mobile-nav-link">[02] About</a></li>
+      <li><a href="#experience" class="mobile-nav-link">[03] Experience</a></li>
+      <li><a href="#stack" class="mobile-nav-link">[04] Stack</a></li>
+      <li><a href="#contact" class="mobile-nav-link">[05] Contact</a></li>
+    </ul>
+  </div>
+  <main>
+    <section class="hero-section" id="hero">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-title-wrapper"><span class="hero-title">Fernanda</span></div>
+          <div class="hero-title-wrapper"><span class="hero-title">Software</span></div>
+          <div class="hero-title-wrapper"><span class="hero-title">Developer</span></div>
+          <p class="hero-subtitle">Full-Stack Web &nbsp;•&nbsp; Mobile Systems &nbsp;•&nbsp; Machine Learning</p>
+          <div class="hero-cta-wrapper">
+            <a href="#work" class="hero-cta">
+              <span>View Dashboard</span>
+              <svg viewBox="0 0 24 24">
+                <path d="M12 4L12 20M12 20L18 14M12 20L6 14" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-circle"></div>
+          <div class="hero-portrait-container">
+            <img src="./images/ferasik.jpeg" alt="Fernanda Portrait" class="hero-portrait">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="dashboard-section" id="work">
+      <div class="section-header">
+        <h2 class="section-title">Dashboard & Works</h2>
+        <span class="section-index">[01 — PORTFOLIO]</span>
+      </div>
+      <div class="bento-grid">
+        <article class="bento-card card-profile" id="about">
+          <div id="profile-card-content"></div>
+        </article>
+        <article class="bento-card card-experience" id="experience">
+          <span class="project-category">Educational Journey</span>
+          <h3
+            style="font-family: var(--font-sans); font-size: 1.5rem; font-weight: 700; margin-top: 0.5rem; color: var(--text-main);">
+            Academic Background</h3>
+          <div class="timeline" id="timeline-container"></div>
+        </article>
+        <article class="bento-card card-stack" id="stack">
+          <div>
+            <span class="project-category">Core Expertise</span>
+            <h3
+              style="font-family: var(--font-sans); font-size: 1.5rem; font-weight: 700; margin-top: 0.5rem; color: var(--text-main);">
+              Tech Stack Matrix</h3>
+          </div>
+          <div class="stack-categories" id="tech-stack-container"></div>
+        </article>
+        <article class="bento-card card-projects" id="projects">
+          <div class="projects-header">
+            <div>
+              <span class="project-category">Selected Works</span>
+              <h3
+                style="font-family: var(--font-sans); font-size: 1.5rem; font-weight: 700; margin-top: 0.5rem; color: var(--text-main);">
+                Project Showcase</h3>
+            </div>
+            <div class="filter-buttons">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="web">Web</button>
+              <button class="filter-btn" data-filter="mobile">Mobile</button>
+              <button class="filter-btn" data-filter="ai">AI / Data</button>
+            </div>
+          </div>
+          <div class="projects-grid" id="projects-grid"></div>
+        </article>
+        <article class="bento-card card-certifications" id="certifications">
+          <div class="projects-header">
+            <div>
+              <span class="project-category">Credentials & Awards</span>
+              <h3
+                style="font-family: var(--font-sans); font-size: 1.5rem; font-weight: 700; margin-top: 0.5rem; color: var(--text-main);">
+                Certifications</h3>
+            </div>
+          </div>
+          <div class="certifications-grid" id="certifications-container"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-drawer">
+      <div class="modal-header">
+        <div>
+          <span class="project-category" id="modal-category">WEB DEVELOPMENT</span>
+          <h2 id="modal-title"
+            style="font-family: var(--font-sans); font-size: 2rem; font-weight: 700; color: var(--text-main); margin-top: 0.5rem;">
+            Project Title</h2>
+        </div>
+        <button class="modal-close" id="modal-close" aria-label="Close modal">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 1L13 13M13 1L1 13" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <h4 class="modal-section-title">The Challenge</h4>
+          <p class="modal-text" id="modal-challenge"></p>
+        </div>
+        <div>
+          <h4 class="modal-section-title">The Solution & Architecture</h4>
+          <p class="modal-text" id="modal-solution"></p>
+        </div>
+        <div>
+          <h4 class="modal-section-title">Performance Metrics</h4>
+          <p class="modal-text" id="modal-metrics" style="font-family: var(--font-mono); color: var(--text-main);"></p>
+        </div>
+        <div class="modal-links">
+          <a href="#" target="_blank" class="modal-btn" id="modal-github">GitHub Repository</a>
+          <a href="#" target="_blank" class="modal-btn" id="modal-demo">Live Preview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="bottom-tab-bar" aria-label="Mobile Navigation">
+    <a href="#work" class="bottom-tab-link active">
+      <span class="bottom-tab-num">01</span>
+      <span>Work</span>
+    </a>
+    <a href="#about" class="bottom-tab-link">
+      <span class="bottom-tab-num">02</span>
+      <span>About</span>
+    </a>
+    <a href="#experience" class="bottom-tab-link">
+      <span class="bottom-tab-num">03</span>
+      <span>Exp</span>
+    </a>
+    <a href="#stack" class="bottom-tab-link">
+      <span class="bottom-tab-num">04</span>
+      <span>Stack</span>
+    </a>
+    <a href="#contact" class="bottom-tab-link">
+      <span class="bottom-tab-num">05</span>
+      <span>Contact</span>
+    </a>
+  </nav>
+  <footer class="site-footer" id="contact">
+    <p class="footer-text">© 2026 Fernanda Rifky. Precision & Editorial Design.</p>
+    <ul class="footer-socials">
+      <li><a href="https://instagram.com/fernandarif_" target="_blank" rel="noopener noreferrer"
+          class="footer-link">Instagram</a></li>
+      <li><a href="https://tiktok.com/@fernanda_ky29" target="_blank" rel="noopener noreferrer"
+          class="footer-link">TikTok</a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61577991243350" target="_blank" rel="noopener noreferrer"
+          class="footer-link">Facebook</a></li>
+      <li><a href="mailto:fernandaky004@google.com" class="footer-link">Email</a></li>
+    </ul>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>

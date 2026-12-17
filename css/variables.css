@@ -1,0 +1,36 @@
+/* ==========================================
+   CSS CUSTOM PROPERTIES (:root) - EDITORIAL PALETTE
+   ========================================== */
+
+:root {
+  /* Color Palette (Deep Obsidian Slate & Muted Steel Blue) */
+  --bg-primary: #131B2B;         /* Deep Obsidian Slate */
+  --bg-surface: #2F4A63;         /* Muted Steel Blue */
+  --bg-secondary: #2F4A63;       /* Bento Surface Card */
+  --accent-color: #5B91A3;       /* Slate Teal Blue */
+  --accent-shape: #5B91A3;       /* Geometric Focus Circle & Accents */
+  --text-primary: #CFEAE0;       /* Soft Ice Mint (NO pure white) */
+  --text-main: #CFEAE0;          /* Primary Text */
+  --text-muted: rgba(207, 234, 224, 0.72); /* Muted secondary text */
+  --border-subtle: rgba(207, 234, 224, 0.14); /* Sharp subtle border */
+  --border-color: rgba(207, 234, 224, 0.14);
+  --border-hover: rgba(207, 234, 224, 0.35); /* Interactive border */
+  --accent-glow: rgba(207, 234, 224, 0.08);
+
+  /* Typography Scale */
+  --font-display: 'Anton', 'Oswald', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing Tokens */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* Layout */
+  --max-width: 1440px;
+  --header-height: 80px;
+  --navbar-height: 80px;
+}
