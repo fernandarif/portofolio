@@ -55,6 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupSmoothNavigation();
   setupMobileMenu();
   setupNavbarScroll();
+  setupExpandableNavbar();
   setupBottomNavScrollSpy();
 });
 
@@ -281,6 +282,50 @@ function setupVantaThemeSync() {
   if (document.body) {
     observer.observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
   }
+}
+
+function setupExpandableNavbar() {
+  const navbar = document.querySelector('.site-header.navbar') || document.querySelector('.site-header');
+  const toggle = navbar?.querySelector('.nav-logo-btn');
+  if (!navbar || !toggle) return;
+
+  const groups = Array.from(navbar.querySelectorAll('.nav-group-left, .nav-group-right'));
+
+  const setExpanded = (expanded) => {
+    navbar.classList.toggle('expanded', expanded);
+    toggle.setAttribute('aria-expanded', String(expanded));
+    groups.forEach((group) => {
+      if (expanded) {
+        group.removeAttribute('inert');
+      } else {
+        group.setAttribute('inert', '');
+      }
+    });
+  };
+
+  setExpanded(false);
+
+  toggle.addEventListener('click', (event) => {
+    event.stopPropagation();
+    setExpanded(!navbar.classList.contains('expanded'));
+  });
+
+  navbar.querySelectorAll('.nav-link').forEach((link) => {
+    link.addEventListener('click', () => setExpanded(false));
+  });
+
+  document.addEventListener('click', (event) => {
+    if (navbar.classList.contains('expanded') && !navbar.contains(event.target)) {
+      setExpanded(false);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navbar.classList.contains('expanded')) {
+      setExpanded(false);
+      toggle.focus();
+    }
+  });
 }
 
 function setupNavbarScroll() {
