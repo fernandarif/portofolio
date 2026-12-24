@@ -55,6 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupSmoothNavigation();
   setupMobileMenu();
   setupNavbarScroll();
+  setupBottomNavScrollSpy();
 });
 
 function setupPreloader() {
@@ -66,10 +67,10 @@ function setupPreloader() {
   const progressFill = document.getElementById('introProgressFill');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Timeline: outline 0–0.8s, logo 0.7–1.4s, pause, exit 1.6–2.2s.
-  const EXIT_DELAY = prefersReducedMotion ? 250 : 1600;
-  const HARD_FALLBACK = 2500;
-  const progressDuration = prefersReducedMotion ? 150 : 1600;
+  // Timeline: outline 0–1.1s, logo 0.9–1.8s, hold until 2.4s, lalu exit 0.5s.
+  const EXIT_DELAY = prefersReducedMotion ? 250 : 2400;
+  const HARD_FALLBACK = prefersReducedMotion ? 800 : 3200;
+  const progressDuration = prefersReducedMotion ? 150 : 2400;
 
   document.body.style.overflow = 'hidden';
 
@@ -460,6 +461,66 @@ function setupSmoothNavigation() {
       }
     });
   });
+}
+
+function setupBottomNavScrollSpy() {
+  const tabLinks = Array.from(document.querySelectorAll('.bottom-tab-link'));
+  if (tabLinks.length === 0) return;
+
+  const spyItems = tabLinks.map((link) => {
+    const href = link.getAttribute('href') || '';
+    const section = href.startsWith('#') ? document.querySelector(href) : null;
+    return { link, section };
+  }).filter((item) => item.section);
+
+  if (spyItems.length === 0) return;
+
+  let ticking = false;
+
+  const setActiveTab = (activeLink) => {
+    tabLinks.forEach((link) => {
+      const isActive = link === activeLink;
+      link.classList.toggle('active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  const updateActiveTab = () => {
+    ticking = false;
+
+    const triggerY = window.innerHeight * 0.4;
+    let current = spyItems[0];
+
+    spyItems.forEach((item) => {
+      const rect = item.section.getBoundingClientRect();
+      if (rect.top <= triggerY) {
+        current = item;
+      }
+    });
+
+    // Pastikan tab terakhir (Contact) aktif saat sudah di dasar halaman.
+    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (nearBottom) {
+      current = spyItems[spyItems.length - 1];
+    }
+
+    setActiveTab(current.link);
+  };
+
+  const requestUpdate = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateActiveTab);
+  };
+
+  updateActiveTab();
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  window.addEventListener('load', requestUpdate);
 }
 
 function setupMobileMenu() {
