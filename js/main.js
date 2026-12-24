@@ -4,32 +4,283 @@
 
 import { portfolioData } from './data.js';
 import { initAnimations } from './animations.js';
-import { renderProfile, renderTechStack, renderProjects, renderExperience, renderCertifications } from './renderer.js';
+import { renderProfile, renderTechStack, renderProjects, renderExperience } from './renderer.js';
 
 let originalModalBodyHTML = '';
+let vantaEffect = null;
+
+// Pastikan refresh selalu mulai dari tampilan awal (atas halaman + preloader).
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+function resetToInitialView() {
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  window.scrollTo(0, 0);
+}
+
+resetToInitialView();
+window.addEventListener('load', resetToInitialView);
 
 document.addEventListener('DOMContentLoaded', () => {
+  resetToInitialView();
+
+  // 0. Initialize preloader logo draw animation
+  setupPreloader();
+
   // 1. Initialize GSAP + Lenis animations
   initAnimations();
+
+  // 2. Initialize Vanta.js NET Background for Hero
+  initHeroVanta();
+  setupVantaThemeSync();
 
   // Store original modal body HTML
   const modalBodyEl = document.querySelector('.modal-body');
   if (modalBodyEl) originalModalBodyHTML = modalBodyEl.innerHTML;
 
-  // 2. Render initial DOM content
+  // Render initial DOM content
   renderProfile();
   renderTechStack();
   renderProjects(portfolioData.projects, openModal);
   renderExperience();
-  renderCertifications(openCertModal);
+  setupTimelineProgress();
 
-  // 3. Setup interactive features
+  // Setup interactive features
   setupFilters();
   setupModal();
+  setupCertLightbox();
   setupSmoothNavigation();
   setupMobileMenu();
   setupNavbarScroll();
 });
+
+function setupPreloader() {
+  const preloader = document.getElementById('preloaderOverlay');
+  if (!preloader) return;
+  if (preloader.classList.contains('is-hidden') || preloader.style.display === 'none') return;
+
+  const percentEl = document.getElementById('introPercent');
+  const progressFill = document.getElementById('introProgressFill');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Timeline: outline 0–0.8s, logo 0.7–1.4s, pause, exit 1.6–2.2s.
+  const EXIT_DELAY = prefersReducedMotion ? 250 : 1600;
+  const HARD_FALLBACK = 2500;
+  const progressDuration = prefersReducedMotion ? 150 : 1600;
+
+  document.body.style.overflow = 'hidden';
+
+  const startTime = performance.now();
+
+  const updateProgress = (now) => {
+    if (preloader.style.display === 'none') return;
+    const progress = Math.min(100, Math.round(((now - startTime) / progressDuration) * 100));
+    if (percentEl) percentEl.textContent = `${progress}%`;
+    if (progressFill) progressFill.style.width = `${progress}%`;
+    if (progress < 100) requestAnimationFrame(updateProgress);
+  };
+  requestAnimationFrame(updateProgress);
+
+  let exitStarted = false;
+
+  const hidePreloader = (immediate) => {
+    if (exitStarted) return;
+    exitStarted = true;
+
+    preloader.classList.add('is-hidden');
+    preloader.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+
+    if (immediate || prefersReducedMotion) {
+      preloader.style.display = 'none';
+      return;
+    }
+
+    let cleaned = false;
+    let cleanupTimer = null;
+
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      preloader.style.display = 'none';
+      preloader.removeEventListener('transitionend', onTransitionEnd);
+      if (cleanupTimer) window.clearTimeout(cleanupTimer);
+    };
+
+    const onTransitionEnd = (event) => {
+      if (event.target === preloader && event.propertyName === 'opacity') {
+        cleanup();
+      }
+    };
+
+    preloader.addEventListener('transitionend', onTransitionEnd);
+    cleanupTimer = window.setTimeout(cleanup, 650);
+  };
+
+  window.setTimeout(() => hidePreloader(false), EXIT_DELAY);
+
+  // Hard fallback: preloader pasti hilang maksimal 2.5s meskipun koneksi lambat.
+  window.setTimeout(() => {
+    if (!exitStarted) hidePreloader(true);
+    preloader.classList.add('is-hidden');
+    preloader.setAttribute('aria-hidden', 'true');
+    preloader.style.display = 'none';
+    document.body.style.overflow = '';
+  }, HARD_FALLBACK);
+}
+
+function setupTimelineProgress() {
+  const timelineContainer = document.getElementById('timeline-container');
+  if (!timelineContainer) return;
+
+  let progressLine = timelineContainer.querySelector('.timeline-progress');
+  if (!progressLine) {
+    progressLine = document.createElement('div');
+    progressLine.className = 'timeline-progress';
+  }
+  if (timelineContainer.firstElementChild !== progressLine) {
+    timelineContainer.insertBefore(progressLine, timelineContainer.firstElementChild);
+  }
+
+  const timelineItems = timelineContainer.querySelectorAll('.timeline-item');
+  timelineItems.forEach((item) => {
+    if (!item.querySelector('.timeline-dot')) {
+      const dot = document.createElement('span');
+      dot.className = 'timeline-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      item.appendChild(dot);
+    }
+  });
+
+  const dots = timelineContainer.querySelectorAll('.timeline-dot');
+
+  const updateTimelineProgress = (progress) => {
+    const clamped = Math.min(1, Math.max(0, progress));
+    progressLine.style.height = `${clamped * 100}%`;
+
+    const rect = timelineContainer.getBoundingClientRect();
+    if (rect.height <= 0) {
+      dots.forEach((dot) => dot.classList.remove('active'));
+      return;
+    }
+
+    const lineBottomY = rect.top + clamped * rect.height;
+    dots.forEach((dot) => {
+      const dotRect = dot.getBoundingClientRect();
+      const dotCenterY = dotRect.top + dotRect.height / 2;
+      dot.classList.toggle('active', clamped > 0 && lineBottomY >= dotCenterY);
+    });
+  };
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) {
+    updateTimelineProgress(1);
+    return;
+  }
+
+  // Animasi berjalan otomatis dan berulang (tidak menunggu scroll).
+  const DURATION = 2400;
+  const HOLD_AT_END = 800;
+  let startTime = null;
+
+  const animateTimeline = (now) => {
+    if (startTime === null) startTime = now;
+    const elapsed = now - startTime;
+
+    if (elapsed <= DURATION) {
+      updateTimelineProgress(elapsed / DURATION);
+    } else if (elapsed <= DURATION + HOLD_AT_END) {
+      updateTimelineProgress(1);
+    } else {
+      startTime = now;
+      updateTimelineProgress(0);
+    }
+
+    window.requestAnimationFrame(animateTimeline);
+  };
+
+  updateTimelineProgress(0);
+  window.requestAnimationFrame(animateTimeline);
+}
+
+function isDarkTheme() {
+  return document.documentElement.getAttribute('data-theme') === 'dark'
+    || (document.body && document.body.getAttribute('data-theme') === 'dark');
+}
+
+function getVantaColors(isDark) {
+  return {
+    backgroundColor: isDark ? 0x160A0D : 0xFDF6F6,
+    color: isDark ? 0x7A1C24 : 0xD98C94,
+  };
+}
+
+function initHeroVanta() {
+  const hero = document.getElementById('hero');
+  if (!hero || typeof VANTA === 'undefined' || typeof THREE === 'undefined') return;
+
+  const isDark = isDarkTheme();
+
+  vantaEffect = VANTA.NET({
+    el: hero,
+    THREE: THREE,
+    mouseControls: true,
+    touchControls: true,
+    gyroControls: false,
+    minHeight: 200.00,
+    minWidth: 200.00,
+    scale: 1.00,
+    scaleMobile: 1.00,
+    points: 9,
+    maxDistance: 21,
+    spacing: 19,
+    showDots: true,
+    ...getVantaColors(isDark),
+  });
+}
+
+function updateVantaTheme(isDark) {
+  if (!vantaEffect) return;
+  vantaEffect.setOptions(getVantaColors(isDark));
+}
+
+function setupVantaThemeSync() {
+  if (!vantaEffect) return;
+
+  // Sync immediately with the current theme
+  updateVantaTheme(isDarkTheme());
+
+  // Keep Vanta colors synced whenever the existing theme toggle updates data-theme
+  const toggleSelectors = [
+    '#themeToggle',
+    '#theme-toggle',
+    '.theme-toggle',
+    '.theme-toggle-btn',
+    '[data-theme-toggle]'
+  ];
+
+  toggleSelectors.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        // Let the existing toggle handler update data-theme first
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => updateVantaTheme(isDarkTheme()));
+        });
+      });
+    });
+  });
+
+  const observer = new MutationObserver(() => {
+    updateVantaTheme(isDarkTheme());
+  });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (document.body) {
+    observer.observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+}
 
 function setupNavbarScroll() {
   const header = document.querySelector('.site-header');
@@ -104,36 +355,73 @@ function openModal(project) {
   document.body.style.overflow = 'hidden';
 }
 
-function openCertModal(cert) {
-  const modalOverlay = document.getElementById('modal-overlay');
-  const modalTitle = document.getElementById('modal-title');
-  const modalCategory = document.getElementById('modal-category');
-  const modalBodyEl = document.querySelector('.modal-body');
+function setupCertLightbox() {
+  const certModal = document.getElementById('cert-modal');
+  const certImg = document.getElementById('cert-modal-img');
+  const certPlaceholder = document.getElementById('cert-modal-placeholder');
+  const certCaption = document.getElementById('cert-modal-caption');
+  const certClose = document.getElementById('cert-modal-close');
+  const certCards = document.querySelectorAll('.cert-card');
 
-  if (modalTitle) modalTitle.textContent = cert.title;
-  if (modalCategory) modalCategory.textContent = `${cert.issuer.toUpperCase()} • ${cert.year}`;
+  if (!certModal || !certImg || !certClose || certCards.length === 0) return;
 
-  if (modalBodyEl) {
-    modalBodyEl.innerHTML = `
-      <div class="modal-pdf-container">
-        <iframe src="${cert.pdf}#toolbar=0&navpanes=0&scrollbar=0" class="modal-pdf-viewer" title="${cert.title}">
-          <p>Browser Anda tidak mendukung preview PDF.</p>
-        </iframe>
-      </div>
-      <div>
-        <h4 class="modal-section-title">Certificate Overview</h4>
-        <p class="modal-text">${cert.description}</p>
-      </div>
-      ${cert.credentialUrl && cert.credentialUrl !== '#' ? `
-      <div class="modal-links">
-        <a href="${cert.credentialUrl}" target="_blank" rel="noopener noreferrer" class="modal-btn">Verify Credential</a>
-      </div>
-      ` : ''}
-    `;
-  }
+  let lastFocusedCard = null;
 
-  if (modalOverlay) modalOverlay.classList.add('active');
-  document.body.style.overflow = 'hidden';
+  const openCertLightbox = (card) => {
+    const imageSrc = card.dataset.certImage || '';
+    const placeholderText = card.dataset.certPlaceholder || '';
+    const title = card.dataset.certTitle || '';
+
+    if (imageSrc) {
+      certImg.src = imageSrc;
+      certImg.alt = title || 'Sertifikat';
+      certImg.hidden = false;
+      if (certPlaceholder) certPlaceholder.hidden = true;
+    } else {
+      certImg.removeAttribute('src');
+      certImg.alt = '';
+      certImg.hidden = true;
+      if (certPlaceholder) {
+        certPlaceholder.textContent = placeholderText || 'NEXT MILESTONE';
+        certPlaceholder.hidden = false;
+      }
+    }
+
+    if (certCaption) certCaption.textContent = title;
+    lastFocusedCard = card;
+    certModal.classList.add('active');
+    certModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    certClose.focus();
+  };
+
+  const closeCertLightbox = () => {
+    if (!certModal.classList.contains('active')) return;
+    certModal.classList.remove('active');
+    certModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocusedCard && typeof lastFocusedCard.focus === 'function') {
+      lastFocusedCard.focus();
+    }
+  };
+
+  certCards.forEach((card) => {
+    card.addEventListener('click', () => openCertLightbox(card));
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openCertLightbox(card);
+      }
+    });
+  });
+
+  certClose.addEventListener('click', closeCertLightbox);
+  certModal.addEventListener('click', (event) => {
+    if (event.target === certModal) closeCertLightbox();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeCertLightbox();
+  });
 }
 
 function closeModal() {

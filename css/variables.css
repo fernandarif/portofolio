@@ -1,36 +1,48 @@
 /* ==========================================
-   CSS CUSTOM PROPERTIES (:root) - EDITORIAL PALETTE
+   CSS CUSTOM PROPERTIES (:root) - MAROON & WARM CREAM EDITORIAL PALETTE
    ========================================== */
 
 :root {
-  /* Color Palette (Deep Obsidian Slate & Muted Steel Blue) */
-  --bg-primary: #131B2B;         /* Deep Obsidian Slate */
-  --bg-surface: #2F4A63;         /* Muted Steel Blue */
-  --bg-secondary: #2F4A63;       /* Bento Surface Card */
-  --accent-color: #5B91A3;       /* Slate Teal Blue */
-  --accent-shape: #5B91A3;       /* Geometric Focus Circle & Accents */
-  --text-primary: #CFEAE0;       /* Soft Ice Mint (NO pure white) */
-  --text-main: #CFEAE0;          /* Primary Text */
-  --text-muted: rgba(207, 234, 224, 0.72); /* Muted secondary text */
-  --border-subtle: rgba(207, 234, 224, 0.14); /* Sharp subtle border */
-  --border-color: rgba(207, 234, 224, 0.14);
-  --border-hover: rgba(207, 234, 224, 0.35); /* Interactive border */
-  --accent-glow: rgba(207, 234, 224, 0.08);
+  /* Color Palette (Maroon & Warm Cream Editorial Palette) */
+  --bg-primary: #FDF6F6;
+  --bg-secondary: #EAD0CB;
+  --accent-maroon: #7A1C24;
+  --accent-pink: #D98C94;
+  --accent-pop: #EAB308;
+  --text-primary: #220E12;
+  --text-main: #220E12;
+  --text-muted: #633C42;
+  --border-color: #220E12;
+
+  /* Neo-Brutalism Tokens */
+  --brutal-ink: #220E12;
+  --brutal-border: 2.5px solid var(--brutal-ink);
+  --brutal-border-lg: 3px solid var(--brutal-ink);
+  --brutal-shadow-sm: 3px 3px 0px 0px var(--brutal-ink);
+  --brutal-shadow-md: 5px 5px 0px 0px var(--brutal-ink);
+  --brutal-shadow-lg: 7px 7px 0px 0px var(--brutal-ink);
 
   /* Typography Scale */
   --font-display: 'Anton', 'Oswald', sans-serif;
   --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Spacing Tokens */
-  --space-xs: 0.5rem;
-  --space-sm: 1rem;
-  --space-md: 2rem;
-  --space-lg: 4rem;
-  --space-xl: 8rem;
-
   /* Layout */
   --max-width: 1440px;
-  --header-height: 80px;
   --navbar-height: 80px;
 }
+
+[data-theme="dark"] {
+  --bg-primary: #160A0D;
+  --bg-secondary: #3B2025;
+  --accent-maroon: #A32D38;
+  --accent-pink: #E09EA5;
+  --accent-pop: #EAB308;
+  --text-primary: #FDF6F6;
+  --text-main: #FDF6F6;
+  --text-muted: #DFBFC3;
+  --border-color: #D98C94;
+  --brutal-ink: #D98C94;
+}
+
+

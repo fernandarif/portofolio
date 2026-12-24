@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fernanda (Editorial Portfolio)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-fernanda.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -14,12 +15,42 @@
 </head>
 
 <body>
+  <div class="intro-overlay" id="preloaderOverlay" aria-hidden="true">
+    <div class="intro-content">
+      <div class="intro-logo-container">
+        <span class="intro-logo-fill" aria-hidden="true"></span>
+        <svg class="intro-logo-outline" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="116" height="116" rx="22" ry="22" fill="none" stroke="#7A1C24" stroke-width="4" vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="intro-logo-frame">
+          <img src="assets/logo-fernanda.svg" alt="Logo Fernanda" class="intro-logo-draw">
+        </div>
+      </div>
+      <div class="intro-progress-bar-wrap">
+        <div class="intro-progress-fill" id="introProgressFill"></div>
+      </div>
+      <p class="intro-subtext">LOADING PORTFOLIO... <span id="introPercent">0%</span></p>
+    </div>
+  </div>
+  <script>
+    // Fallback: pastikan preloader tertutup maksimal 2.5s meskipun koneksi lambat.
+    window.setTimeout(function () {
+      var preloader = document.getElementById('preloaderOverlay');
+      if (!preloader) return;
+      preloader.classList.add('is-hidden');
+      preloader.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      window.setTimeout(function () {
+        preloader.style.display = 'none';
+      }, 550);
+    }, 2500);
+  </script>
   <aside class="scroll-progress-container" aria-label="Scroll Progress">
     <div class="scroll-progress-bar"></div>
   </aside>
   <header class="site-header">
     <a href="#" class="nav-brand" aria-label="Home">
-      <img src="./images/logo.png" alt="Logo" class="nav-brand-logo">
+      <img src="assets/logo-fernanda.svg" alt="Logo Fernanda" class="nav-logo">
     </a>
     <nav>
       <ul class="nav-menu">
@@ -35,13 +66,15 @@
       </button>
     </nav>
   </header>
+
   <div class="mobile-nav-overlay" id="mobile-nav-overlay">
     <div class="mobile-nav-header">
       <a href="#" class="nav-brand" aria-label="Home">
-        <img src="./images/logo.png" alt="Logo" class="nav-brand-logo">
+        <img src="assets/logo-fernanda.svg" alt="Logo Fernanda" class="nav-logo">
       </a>
       <button class="mobile-nav-close" aria-label="Close Menu">CLOSE ×</button>
     </div>
+
     <ul class="mobile-nav-menu">
       <li><a href="#work" class="mobile-nav-link">[01] Work</a></li>
       <li><a href="#about" class="mobile-nav-link">[02] About</a></li>
@@ -55,27 +88,51 @@
       <div class="hero-grid">
         <div class="hero-content">
           <div class="hero-title-wrapper"><span class="hero-title">Fernanda</span></div>
-          <div class="hero-title-wrapper"><span class="hero-title">Software</span></div>
+          <div class="hero-title-wrapper">
+            <span class="hero-title" style="color: var(--accent-maroon); position: relative;">
+              Software
+              <svg class="hero-title-underline" viewBox="0 0 260 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 15C70 4 190 2 257 12" stroke="var(--accent-pop)" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </div>
           <div class="hero-title-wrapper"><span class="hero-title">Developer</span></div>
           <p class="hero-subtitle">Full-Stack Web &nbsp;•&nbsp; Mobile Systems &nbsp;•&nbsp; Machine Learning</p>
-          <div class="hero-cta-wrapper">
-            <a href="#work" class="hero-cta">
-              <span>View Dashboard</span>
-              <svg viewBox="0 0 24 24">
-                <path d="M12 4L12 20M12 20L18 14M12 20L6 14" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
+          <div class="hero-btn-group">
+            <a href="#dashboard" class="hero-btn-primary">Lihat Proyek ↓</a>
+            <a href="#contact" class="hero-btn-secondary">Hubungi Saya</a>
           </div>
         </div>
         <div class="hero-visual">
-          <div class="hero-circle"></div>
           <div class="hero-portrait-container">
+            <div class="hero-badge">Open for Projects 🟢</div>
             <img src="./images/ferasik.jpeg" alt="Fernanda Portrait" class="hero-portrait">
           </div>
         </div>
       </div>
     </section>
+    <div class="marquee">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>FULL-STACK WEB •</span>
+          <span>MOBILE SYSTEMS •</span>
+          <span>MACHINE LEARNING •</span>
+          <span>AHP-TOPSIS •</span>
+          <span>LARAVEL •</span>
+          <span>NODE.JS •</span>
+          <span>FLUTTER •</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>FULL-STACK WEB •</span>
+          <span>MOBILE SYSTEMS •</span>
+          <span>MACHINE LEARNING •</span>
+          <span>AHP-TOPSIS •</span>
+          <span>LARAVEL •</span>
+          <span>NODE.JS •</span>
+          <span>FLUTTER •</span>
+        </div>
+      </div>
+    </div>
     <section class="dashboard-section" id="work">
       <div class="section-header">
         <h2 class="section-title">Dashboard & Works</h2>
@@ -90,7 +147,9 @@
           <h3
             style="font-family: var(--font-sans); font-size: 1.5rem; font-weight: 700; margin-top: 0.5rem; color: var(--text-main);">
             Academic Background</h3>
-          <div class="timeline" id="timeline-container"></div>
+          <div class="timeline" id="timeline-container">
+            <div class="timeline-progress"></div>
+          </div>
         </article>
         <article class="bento-card card-stack" id="stack">
           <div>
@@ -116,7 +175,115 @@
               <button class="filter-btn" data-filter="ai">AI / Data</button>
             </div>
           </div>
-          <div class="projects-grid" id="projects-grid"></div>
+          <div class="projects-grid" id="projects-showcase">
+            <article class="project-card" data-category="web">
+              <div class="project-thumb">
+                <span class="project-badge">2026 • WEB</span>
+                <img src="./assets/projects/web-analytics.jpg"
+                  alt="High-Concurrency Analytics Dashboard - real-time analytics dashboard preview" loading="lazy">
+              </div>
+              <div class="project-body">
+                <h4 class="project-title">High-Concurrency Analytics Dashboard</h4>
+                <p class="project-meta">WEB • 50K+ CONCURRENCY • 42MS LATENCY</p>
+                <p class="project-desc">Real-time performance monitoring engine with low-latency API architecture.</p>
+                <div class="project-footer">
+                  <div class="project-tags">
+                    <span class="project-tag">Next.js</span>
+                    <span class="project-tag">Node.js</span>
+                    <span class="project-tag">PostgreSQL</span>
+                    <span class="project-tag">Tailwind</span>
+                  </div>
+                  <span class="project-arrow" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 11L11 3M11 3H5M11 3V9" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="mobile">
+              <div class="project-thumb">
+                <span class="project-badge">2025 • MOBILE</span>
+                <img src="./assets/projects/smart-logistics.jpg"
+                  alt="Smart Logistics Mobile Platform - mobile tracking app UI preview" loading="lazy">
+              </div>
+              <div class="project-body">
+                <h4 class="project-title">Smart Logistics Mobile Platform</h4>
+                <p class="project-meta">MOBILE • 4.9★ RATING • 100K+ DOWNLOADS</p>
+                <p class="project-desc">Cross-platform Flutter application with offline-first local SQLite sync.</p>
+                <div class="project-footer">
+                  <div class="project-tags">
+                    <span class="project-tag">Flutter</span>
+                    <span class="project-tag">Android Studio</span>
+                    <span class="project-tag">Kotlin</span>
+                    <span class="project-tag">SQLite</span>
+                  </div>
+                  <span class="project-arrow" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 11L11 3M11 3H5M11 3V9" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="ai">
+              <div class="project-thumb">
+                <span class="project-badge">2025 • AI</span>
+                <img src="./assets/projects/computer-vision.jpg"
+                  alt="AI Computer Vision Detection System - object detection camera feed preview" loading="lazy">
+              </div>
+              <div class="project-body">
+                <h4 class="project-title">AI Computer Vision Detection System</h4>
+                <p class="project-meta">AI • 98.4% ACCURACY • REAL-TIME INFERENCE</p>
+                <p class="project-desc">Deep learning CNN model with real-time inference and Flask API.</p>
+                <div class="project-footer">
+                  <div class="project-tags">
+                    <span class="project-tag">CNN</span>
+                    <span class="project-tag">Python</span>
+                    <span class="project-tag">Flask</span>
+                    <span class="project-tag">TensorFlow</span>
+                  </div>
+                  <span class="project-arrow" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 11L11 3M11 3H5M11 3V9" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="ai">
+              <div class="project-thumb">
+                <span class="project-badge">2024 • AI / DATA</span>
+                <img src="./assets/projects/vendor-audit.jpg"
+                  alt="AHP-TOPSIS Vendor Audit Platform - vendor ranking dashboard preview" loading="lazy">
+              </div>
+              <div class="project-body">
+                <h4 class="project-title">AHP-TOPSIS Vendor Audit Platform</h4>
+                <p class="project-meta">AI • AUTOMATED 400+ VENDOR AUDITS</p>
+                <p class="project-desc">Decision support engine evaluating vendor performance and compliance.</p>
+                <div class="project-footer">
+                  <div class="project-tags">
+                    <span class="project-tag">AHP-TOPSIS</span>
+                    <span class="project-tag">Random Forest</span>
+                    <span class="project-tag">Laravel</span>
+                    <span class="project-tag">Python</span>
+                  </div>
+                  <span class="project-arrow" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 11L11 3M11 3H5M11 3V9" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
         </article>
         <article class="bento-card card-certifications" id="certifications">
           <div class="projects-header">
@@ -127,10 +294,94 @@
                 Certifications</h3>
             </div>
           </div>
-          <div class="certifications-grid" id="certifications-container"></div>
+          <div class="certifications-grid" id="certifications-container">
+            <article class="cert-card" data-cert-image="./assets/certs/idcamp.jpg"
+              data-cert-title="Sertifikat Bukti Kehadiran Pelatihan IDCAMP" tabindex="0" role="button"
+              aria-label="Lihat sertifikat Sertifikat Bukti Kehadiran Pelatihan IDCAMP">
+              <div class="cert-thumb">
+                <span class="cert-year-badge">2025</span>
+                <img src="./assets/certs/idcamp.jpg" alt="Sertifikat Bukti Kehadiran Pelatihan IDCAMP" loading="lazy">
+              </div>
+              <div class="cert-body">
+                <div class="cert-info">
+                  <h4 class="cert-title">Sertifikat Bukti Kehadiran Pelatihan IDCAMP</h4>
+                  <p class="cert-issuer">Dicoding Indonesia</p>
+                </div>
+                <span class="cert-expand" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 11L11 3M11 3H5M11 3V9" />
+                  </svg>
+                </span>
+              </div>
+            </article>
+
+            <article class="cert-card" data-cert-image="./assets/certs/cisco.jpg"
+              data-cert-title="Student Level Credential: Junior Cybersecurity" tabindex="0" role="button"
+              aria-label="Lihat sertifikat Student Level Credential: Junior Cybersecurity">
+              <div class="cert-thumb">
+                <span class="cert-year-badge">2025</span>
+                <img src="./assets/certs/cisco.jpg" alt="Student Level Credential: Junior Cybersecurity" loading="lazy">
+              </div>
+              <div class="cert-body">
+                <div class="cert-info">
+                  <h4 class="cert-title">Student Level Credential: Junior Cybersecurity</h4>
+                  <p class="cert-issuer">Cisco Systems, Inc.</p>
+                </div>
+                <span class="cert-expand" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 11L11 3M11 3H5M11 3V9" />
+                  </svg>
+                </span>
+              </div>
+            </article>
+
+            <article class="cert-card cert-card-placeholder" data-cert-placeholder="NEXT MILESTONE"
+              data-cert-title="Coming Soon" tabindex="0" role="button" aria-label="Coming Soon - Next Milestone">
+              <div class="cert-thumb cert-thumb-placeholder">
+                <span class="cert-year-badge">2026</span>
+                <div class="cert-placeholder-box">NEXT MILESTONE</div>
+              </div>
+              <div class="cert-body">
+                <div class="cert-info">
+                  <h4 class="cert-title">Coming Soon</h4>
+                  <p class="cert-issuer">-</p>
+                </div>
+                <span class="cert-expand" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 11L11 3M11 3H5M11 3V9" />
+                  </svg>
+                </span>
+              </div>
+            </article>
+          </div>
         </article>
       </div>
     </section>
+    <div class="marquee">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>FULL-STACK WEB •</span>
+          <span>MOBILE SYSTEMS •</span>
+          <span>MACHINE LEARNING •</span>
+          <span>AHP-TOPSIS •</span>
+          <span>LARAVEL •</span>
+          <span>NODE.JS •</span>
+          <span>FLUTTER •</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>FULL-STACK WEB •</span>
+          <span>MOBILE SYSTEMS •</span>
+          <span>MACHINE LEARNING •</span>
+          <span>AHP-TOPSIS •</span>
+          <span>LARAVEL •</span>
+          <span>NODE.JS •</span>
+          <span>FLUTTER •</span>
+        </div>
+      </div>
+    </div>
   </main>
   <div class="modal-overlay" id="modal-overlay">
     <div class="modal-drawer">
@@ -166,6 +417,15 @@
         </div>
       </div>
     </div>
+  </div>
+  <div class="cert-modal" id="cert-modal" role="dialog" aria-modal="true" aria-label="Certificate Preview"
+    aria-hidden="true">
+    <button class="cert-modal-close" id="cert-modal-close" type="button" aria-label="Tutup preview sertifikat">×</button>
+    <figure class="cert-modal-figure">
+      <img id="cert-modal-img" class="cert-modal-img" alt="">
+      <div id="cert-modal-placeholder" class="cert-modal-placeholder" hidden>NEXT MILESTONE</div>
+      <figcaption class="cert-modal-caption" id="cert-modal-caption"></figcaption>
+    </figure>
   </div>
   <nav class="bottom-tab-bar" aria-label="Mobile Navigation">
     <a href="#work" class="bottom-tab-link active">
@@ -204,6 +464,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.net.min.js"></script>
   <script type="module" src="./js/main.js"></script>
 </body>
 

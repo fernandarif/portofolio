@@ -46,27 +46,71 @@ export function initAnimations() {
     });
   }
 
-  // 3. Initial Load Cinematic Reveal (Hero Section) with gsap.matchMedia
-  let mm = gsap.matchMedia();
+  // 3. Intro Circular Reveal & Initial Load Cinematic Reveal (Hero Section)
+  const introOverlay = document.getElementById('introOverlay');
 
-  mm.add("(min-width: 769px)", () => {
-    const heroTL = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    heroTL
-      .from('.site-header', { y: -50, opacity: 0, duration: 1 })
-      .from('.hero-title', { y: 120, opacity: 0, duration: 1.2, stagger: 0.15 }, '-=0.6')
-      .from('.hero-subtitle', { y: 30, opacity: 0, duration: 0.8 }, '-=0.8')
-      .from('.hero-socials', { y: 20, opacity: 0, duration: 0.8 }, '-=0.6')
-      .from('.hero-cta', { y: 20, opacity: 0, duration: 0.8 }, '-=0.6')
-      .from('.hero-visual', { scale: 0.9, opacity: 0, duration: 1.2 }, '-=1');
-  });
+  function triggerHeroReveal() {
+    let mm = gsap.matchMedia();
 
-  mm.add("(max-width: 768px)", () => {
-    const heroTL = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    heroTL
-      .from('.site-header', { y: -30, opacity: 0, duration: 0.8 })
-      .from('.hero-title', { y: 60, opacity: 0, duration: 1, stagger: 0.1 }, '-=0.4')
-      .from('.hero-subtitle, .hero-socials, .hero-cta, .hero-visual', { y: 20, opacity: 0, duration: 0.8, stagger: 0.08 }, '-=0.6');
-  });
+    mm.add("(min-width: 769px)", () => {
+      const heroTL = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      heroTL
+        .from('.site-header', { y: -50, opacity: 0, duration: 1 })
+        .from('.hero-title', { y: 120, opacity: 0, duration: 1.2, stagger: 0.15 }, '-=0.6')
+        .from('.hero-subtitle', { y: 30, opacity: 0, duration: 0.8 }, '-=0.8')
+        .from('.hero-socials', { y: 20, opacity: 0, duration: 0.8 }, '-=0.6')
+        .from('.hero-cta', { y: 20, opacity: 0, duration: 0.8 }, '-=0.6')
+        .from('.hero-visual', { scale: 0.9, opacity: 0, duration: 1.2 }, '-=1');
+    });
+
+    mm.add("(max-width: 768px)", () => {
+      const heroTL = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      heroTL
+        .from('.site-header', { y: -30, opacity: 0, duration: 0.8 })
+        .from('.hero-title', { y: 60, opacity: 0, duration: 1, stagger: 0.1 }, '-=0.4')
+        .from('.hero-subtitle, .hero-socials, .hero-cta, .hero-visual', { y: 20, opacity: 0, duration: 0.8, stagger: 0.08 }, '-=0.6');
+    });
+  }
+
+  if (introOverlay) {
+    document.body.style.overflow = 'hidden';
+
+    const introTL = gsap.timeline({
+      onComplete: () => {
+        introOverlay.style.display = 'none';
+        introOverlay.style.pointerEvents = 'none';
+        document.body.style.overflow = '';
+        triggerHeroReveal();
+      }
+    });
+
+    // Object to track percentage for animation
+    const progressObj = { val: 0 };
+
+    introTL
+      // 1. Liquid Fill & Progress Bar (0.0s – 1.5s)
+      .to(progressObj, {
+        val: 100,
+        duration: 1.5,
+        ease: 'power1.inOut',
+        onUpdate: () => {
+          const percent = Math.round(progressObj.val);
+          document.getElementById('introPercent').textContent = percent + '%';
+          document.querySelector('.liquid-fill-container').style.height = percent + '%';
+          document.getElementById('introProgressFill').style.width = percent + '%';
+        }
+      })
+      // 2. Transition (1.5s – 2.0s)
+      .to('.intro-content', { opacity: 0, duration: 0.3, ease: 'power2.in' }, 'reveal')
+      .to('.intro-overlay', {
+        clipPath: 'circle(0% at 50% 50%)',
+        webkitClipPath: 'circle(0% at 50% 50%)',
+        duration: 0.8,
+        ease: 'power3.inOut'
+      }, 'reveal');
+  } else {
+    triggerHeroReveal();
+  }
 
   // 4. Scroll-Driven Transition: Hero to Dashboard
   gsap.to('.hero-section', {

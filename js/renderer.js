@@ -23,7 +23,7 @@ export function renderProfile() {
       
       <div style="display: flex; flex-direction: column; gap: 0.75rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
         <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
-          📍 ${profile.location}
+          📍 Madiun, East Java • Indonesia
         </p>
         <div class="status-badge">
           <span class="status-dot"></span>
@@ -32,8 +32,9 @@ export function renderProfile() {
       </div>
 
       <div style="padding-top: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
-        <p style="font-size: 0.85rem; color: rgba(207, 234, 224, 0.75); line-height: 1.6;">
-          Selamat datang pada situs portofolio saya.
+        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+          Full-stack developer focused on building scalable web solutions <br> 
+          and leveraging machine learning for intelligent data systems.
         </p>
       </div>
 
@@ -57,7 +58,7 @@ export function renderProfile() {
     </div>
 
     <div style="padding-top: 1.25rem; margin-top: 1rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
-      <a href="#contact" class="tech-tag" style="text-decoration: none; font-size: 0.75rem; padding: 0.5rem 1rem; background: rgba(91, 145, 163, 0.25); display: inline-flex; align-items: center; gap: 0.4rem;">
+      <a href="#contact" class="tech-tag" style="text-decoration: none; font-size: 0.75rem; padding: 0.5rem 1rem; background: rgba(172, 197, 166, 0.25); display: inline-flex; align-items: center; gap: 0.4rem;">
         <span>GET IN TOUCH</span>
         <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 11L11 1M11 1H3M11 1V9"/></svg>
       </a>
